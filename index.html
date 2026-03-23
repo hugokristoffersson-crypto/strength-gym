@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength Gym Team</title>
+<style>
+:root{
+  --bg:#0c0d10;
+  --bg2:#111318;
+  --card:#171a20;
+  --card2:#1d2129;
+  --line:#2a2f39;
+  --text:#f4f6f8;
+  --muted:#a5acb8;
+  --red:#d62828;
+  --red2:#8e1717;
+  --softred:rgba(214,40,40,.14);
+  --green:#24b36b;
+  --radius:24px;
+  --shadow:0 16px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top right, rgba(214,40,40,.14), transparent 22%),
+    linear-gradient(180deg, #0a0b0e 0%, #101318 100%);
+}
+.app{max-width:920px;margin:0 auto;padding:18px 14px 40px}
+.hero,.panel,.exercise{
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.hero{
+  background:linear-gradient(180deg,#14171d,#101318);
+  border-radius:32px;
+  padding:24px;
+  overflow:hidden;
+  position:relative;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  right:-50px; top:-50px;
+  width:240px; height:240px;
+  background:radial-gradient(circle, rgba(214,40,40,.22), transparent 68%);
+}
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 12px; border-radius:999px;
+  background:var(--softred); border:1px solid rgba(214,40,40,.22);
+  color:#ffc6c6; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+}
+.dot{width:8px;height:8px;border-radius:999px;background:var(--red)}
+h1{
+  margin:14px 0 8px;
+  font-size:40px;
+  line-height:1.02;
+  max-width:700px;
+}
+.sub{
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.65;
+  max-width:720px;
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{
+  appearance:none;border:none;cursor:pointer;
+  padding:13px 16px;border-radius:16px;
+  font-weight:800;font-size:14px;
+}
+.primary{background:linear-gradient(180deg,var(--red),var(--red2));color:#fff}
+.secondary{background:#20242c;color:#fff;border:1px solid var(--line)}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;
+}
+.stat{
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:14px;
+}
+.stat strong{display:block;font-size:21px;margin-bottom:4px}
+.stat span{color:var(--muted);font-size:13px}
+
+.layout{
+  display:grid;grid-template-columns:280px 1fr;gap:18px;margin-top:18px;align-items:start;
+}
+.panel{
+  background:linear-gradient(180deg,#171a20,#12151a);
+  border-radius:28px;
+}
+.side{padding:16px;position:sticky;top:12px}
+.box{
+  background:#101318;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;
+}
+.box h3{margin:0 0 10px;font-size:16px}
+.smallcaps{
+  color:#ffc6c6;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+}
+.big{font-size:30px;font-weight:900;margin:6px 0 6px}
+.muted{color:var(--muted);line-height:1.6}
+.box ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.75}
+.main{padding:16px}
+.topbar{
+  display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px
+}
+.tabs{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+}
+.tab{
+  padding:12px 10px;border-radius:15px;text-align:center;
+  border:1px solid var(--line);background:#13161b;color:#dde2e8;
+  font-size:13px;font-weight:800;cursor:pointer;
+}
+.tab.active{
+  background:linear-gradient(180deg, rgba(214,40,40,.22), rgba(214,40,40,.08));
+  border-color:rgba(214,40,40,.34); color:#fff;
+}
+.progress-shell{
+  height:12px;border-radius:999px;background:#0f1115;border:1px solid var(--line);overflow:hidden;margin:10px 0 8px;
+}
+.progress-bar{
+  height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff6e6e);transition:width .22s ease;
+}
+.progress-text{color:var(--muted);font-size:13px;margin-bottom:14px}
+.day-intro{
+  background:#101318;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;
+}
+.day-intro h2{margin:0 0 6px;font-size:24px}
+.exercise{
+  background:linear-gradient(180deg,#171a20,#13161b);
+  border-radius:24px;
+  padding:16px;
+  margin-bottom:14px;
+  position:relative;
+}
+.exercise.current{
+  border-color:rgba(214,40,40,.5);
+  box-shadow:0 0 0 1px rgba(214,40,40,.15), var(--shadow);
+}
+.exercise.done{
+  border-color:rgba(36,179,107,.45);
+  opacity:.92;
+}
+.exercise-head{
+  display:flex;justify-content:space-between;gap:10px;align-items:flex-start;
+}
+.exercise-index{
+  width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:var(--softred);border:1px solid rgba(214,40,40,.22);color:#ffd5d5;font-weight:900;font-size:15px;
+}
+.exercise h3{margin:0;font-size:26px;line-height:1.08}
+.exercise-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pill{
+  padding:7px 10px;border-radius:999px;
+  border:1px solid var(--line);background:#11151a;color:#dfe4ea;font-size:12px;font-weight:800;
+}
+.note{
+  color:var(--muted);line-height:1.65;font-size:15px;
+}
+.exercise-actions{
+  display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;
+}
+.complete-btn{
+  min-width:154px;
+}
+.complete-btn.done-btn{
+  background:linear-gradient(180deg,#1f8e56,#167445);
+}
+.tick{
+  display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:700;font-size:14px;
+}
+.square{
+  width:22px;height:22px;border-radius:7px;border:1px solid var(--line);background:#11151a;
+}
+.footer-note{color:var(--muted);text-align:center;font-size:13px;margin-top:18px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:34px}
+  .exercise h3{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="hero">
+    <div class="badge"><span class="dot"></span> Strength Gym • Team edition</div>
+    <h1>Enkel nog att använda direkt. Snygg nog att hela laget vill ha den.</h1>
+    <div class="sub">
+      Den här versionen är gjord för att kännas premium men fortfarande vara väldigt enkel:
+      välj dag, följ övningarna uppifrån och markera <strong>klar</strong>. Nästa övning markeras tydligt automatiskt.
+    </div>
+    <div class="hero-actions">
+      <button class="primary" onclick="scrollToPlan()">Starta pass</button>
+      <button class="secondary" onclick="resetWeek()">Nollställ vecka</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>5 dagar</strong><span>Gym + fotboll</span></div>
+      <div class="stat"><strong>Enkelt</strong><span>Inga onödiga klick</span></div>
+      <div class="stat"><strong>5 g</strong><span>Kreatin per dag</span></div>
+      <div class="stat"><strong>130–150 g</strong><span>Protein per dag</span></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="panel side">
+      <div class="box">
+        <div class="smallcaps" id="todayLabel">Idag</div>
+        <div class="big" id="todayTitle">Överkropp</div>
+        <div class="muted" id="todayDesc">Dagens fokus.</div>
+      </div>
+
+      <div class="box">
+        <h3>Uppvärmning • 5–8 min</h3>
+        <ul>
+          <li>2 min lätt jogg eller cykel</li>
+          <li>10 armcirklar fram/bak</li>
+          <li>10 benböj med kroppsvikt</li>
+          <li>10 höga knän per ben</li>
+          <li>2 stegringslopp eller lätta hopp</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Kost & återhämtning</h3>
+        <ul>
+          <li>Kreatin: <strong>5 g varje dag</strong></li>
+          <li>Protein: <strong>130–150 g</strong></li>
+          <li>Drick vatten under dagen</li>
+          <li>Sov ordentligt</li>
+          <li>Ät före och efter träning</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="panel main" id="plan">
+      <div class="topbar">
+        <div>
+          <div style="font-size:26px;font-weight:900">Veckoschema</div>
+          <div class="muted">Ren, enkel och mobilvänlig version för laget.</div>
+        </div>
+      </div>
+
+      <div class="tabs" id="tabs"></div>
+      <div class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-text" id="progressText">0 av 20 övningar klara</div>
+
+      <div id="dayContent"></div>
+      <div class="footer-note">Tips: Lägg sidan på hemskärmen så känns den som en riktig app.</div>
+    </main>
+  </div>
+</div>
+
+<script>
+const days = [
+  {key:'mon',label:'Måndag',title:'Överkropp • Tryck',desc:'Bygg bröst, axlar och triceps med tydliga basövningar.',exercises:[
+    {name:'Bänkpress',sets:'4 x 6–8',focus:'Styrka',tip:'Sänk stången kontrollerat till bröstet och pressa rakt upp med stabila axlar.'},
+    {name:'Lutande hantelpress',sets:'3 x 8–10',focus:'Överkropp',tip:'Jobba i lugnt tempo och få kontakt med övre bröstet.'},
+    {name:'Axelpress',sets:'3 x 8',focus:'Axlar',tip:'Spänn magen och pressa vikten rakt upp utan att svanka.'},
+    {name:'Triceps pushdown',sets:'3 x 12',focus:'Armar',tip:'Håll armbågarna nära kroppen och sträck ut fullt.'}
+  ]},
+  {key:'tue',label:'Tisdag',title:'Snabbhet & explosivitet',desc:'Första steg, acceleration och lätt hoppstyrka för fotboll.',exercises:[
+    {name:'Sprintstarter 10–20 m',sets:'6 reps',focus:'Acceleration',tip:'Luta kroppen lätt fram och tryck explosivt i första stegen.'},
+    {name:'Box jumps',sets:'4 x 5',focus:'Explosivitet',tip:'Hoppa snabbt och mjukt, landa stabilt med kontroll.'},
+    {name:'Sidledsförflyttning',sets:'4 x 20 sek',focus:'Riktningsförändring',tip:'Små, snabba steg och håll låg tyngdpunkt.'},
+    {name:'Core plank',sets:'3 x 35 sek',focus:'Bål',tip:'Håll kroppen rak och spänn hela bålen.'}
+  ]},
+  {key:'wed',label:'Onsdag',title:'Överkropp • Drag',desc:'Rygg, baksida axlar och biceps för balans och bättre fysik.',exercises:[
+    {name:'Latsdrag / pull-down',sets:'4 x 8',focus:'Rygg',tip:'Dra armbågarna ned mot sidan och undvik att gunga.'},
+    {name:'Sittande rodd',sets:'3 x 10',focus:'Övre rygg',tip:'Bröstet upp, dra handtaget mot magen.'},
+    {name:'Face pulls',sets:'3 x 12',focus:'Baksida axel',tip:'Dra repet mot ansiktet och öppna upp bröstet.'},
+    {name:'Bicepscurl',sets:'3 x 10',focus:'Armar',tip:'Lugna reps och undvik att svinga.'}
+  ]},
+  {key:'thu',label:'Torsdag',title:'Benstyrka + kraft',desc:'Ben som hjälper både sprint, dueller och explosivitet.',exercises:[
+    {name:'Knäböj',sets:'4 x 5–6',focus:'Styrka',tip:'Bröstet upp, knäna följer tårna och pressa upp genom hela foten.'},
+    {name:'Rumänska marklyft',sets:'3 x 8',focus:'Baksida lår',tip:'Fäll i höften med rak rygg och känn sträck i baksidan.'},
+    {name:'Utfall',sets:'3 x 8 / ben',focus:'Balans',tip:'Långt steg och håll överkroppen stabil.'},
+    {name:'Vadpress',sets:'3 x 15',focus:'Underben',tip:'Kontrollerad botten och kraftfull press upp.'}
+  ]},
+  {key:'fri',label:'Fredag',title:'Atletisk mix',desc:'En enklare proffsdag med pump, tempo och atletisk känsla.',exercises:[
+    {name:'Armhävningar',sets:'3 x max',focus:'Tryck',tip:'Håll kroppen rak och bröstet hela vägen ner.'},
+    {name:'Medicinsk boll-kast',sets:'4 x 6',focus:'Explosiv överkropp',tip:'Explodera i kastet och återställ snabbt mellan reps.'},
+    {name:'Battle rope / tempointervall',sets:'5 x 20 sek',focus:'Puls',tip:'Jobba hårt men håll teknik och rytm.'},
+    {name:'Lätta stegringslopp',sets:'5 reps',focus:'Snabbhet',tip:'Öka farten gradvis och håll dig avslappnad.'}
+  ]}
+];
+
+let activeDay = 0;
+function storageKey(dayKey, exIndex){ return 'strength_gym_team_' + dayKey + '_' + exIndex; }
+
+function renderTabs(){
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  days.forEach((d,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (i===activeDay ? ' active' : '');
+    btn.textContent = d.label;
+    btn.onclick = ()=>{ activeDay = i; renderTabs(); renderDay(); };
+    tabs.appendChild(btn);
+  });
+}
+
+function renderToday(){
+  const dayMap = Math.min(((new Date().getDay()+6)%7), 4);
+  document.getElementById('todayLabel').textContent = days[dayMap].label;
+  document.getElementById('todayTitle').textContent = days[dayMap].title;
+  document.getElementById('todayDesc').textContent = days[dayMap].desc;
+}
+
+function firstUncheckedIndex(dayIndex){
+  const day = days[dayIndex];
+  for(let i=0;i<day.exercises.length;i++){
+    if(localStorage.getItem(storageKey(day.key, i)) !== '1') return i;
+  }
+  return day.exercises.length - 1;
+}
+
+function toggleExercise(dayKey, exIndex){
+  const current = localStorage.getItem(storageKey(dayKey, exIndex)) === '1';
+  localStorage.setItem(storageKey(dayKey, exIndex), current ? '0' : '1');
+  renderDay();
+}
+
+function renderDay(){
+  const day = days[activeDay];
+  const currentIndex = firstUncheckedIndex(activeDay);
+  const wrap = document.getElementById('dayContent');
+  let html = `
+    <div class="day-intro">
+      <h2>${day.title}</h2>
+      <div class="muted">${day.desc}</div>
+    </div>
+  `;
+  day.exercises.forEach((ex,i)=>{
+    const done = localStorage.getItem(storageKey(day.key, i)) === '1';
+    const isCurrent = !done && i === currentIndex;
+    html += `
+      <section class="exercise ${done ? 'done' : ''} ${isCurrent ? 'current' : ''}">
+        <div class="exercise-head">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div class="exercise-index">${i+1}</div>
+            <div>
+              <h3>${ex.name}</h3>
+              <div class="exercise-meta">
+                <span class="pill">${ex.sets}</span>
+                <span class="pill">${ex.focus}</span>
+                ${isCurrent ? '<span class="pill" style="border-color:rgba(214,40,40,.32);background:var(--softred);color:#ffd1d1">Nu kör vi</span>' : ''}
+                ${done ? '<span class="pill" style="border-color:rgba(36,179,107,.35);background:rgba(36,179,107,.14);color:#c5f1db">Klar</span>' : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note">${ex.tip}</div>
+        <div class="exercise-actions">
+          <div class="tick"><span class="square" style="${done ? 'background:rgba(36,179,107,.16);border-color:rgba(36,179,107,.35)' : ''}"></span>${done ? 'Färdig' : 'Markera när du är klar'}</div>
+          <button class="${done ? 'secondary done-btn' : 'primary'} complete-btn" onclick="toggleExercise('${day.key}', ${i})">${done ? 'Ångra' : 'Klar'}</button>
+        </div>
+      </section>
+    `;
+  });
+  wrap.innerHTML = html;
+  updateProgress();
+}
+
+function updateProgress(){
+  let total = 0, done = 0;
+  days.forEach(day=>{
+    day.exercises.forEach((_,i)=>{
+      total++;
+      if(localStorage.getItem(storageKey(day.key, i)) === '1') done++;
+    });
+  });
+  const percent = Math.round((done/total)*100);
+  document.getElementById('progressBar').style.width = percent + '%';
+  document.getElementById('progressText').textContent = done + ' av ' + total + ' övningar klara';
+}
+
+function scrollToPlan(){
+  document.getElementById('plan').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function resetWeek(){
+  days.forEach(day => day.exercises.forEach((_,i)=> localStorage.removeItem(storageKey(day.key, i))));
+  renderDay();
+}
+
+renderTabs();
+renderToday();
+renderDay();
+</script>
+</body>
+</html>
